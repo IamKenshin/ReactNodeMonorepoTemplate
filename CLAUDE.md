@@ -40,7 +40,7 @@ npm run migration:run -w backend      # also: migration:revert, migration:show
 
 ## Environment gotchas
 
-- **Node ≥ 20.19 is required** (developed on Node 26, pinned in `.node-version`). This machine also has an old system Node 14 at `C:\Program Files\nodejs`. fnm only provides Node 26 in shells where `fnm env` has run. If you see `SyntaxError: Unexpected string` or npm 6-style `npm ERR! code ELIFECYCLE`, the wrong Node is active. `.npmrc` sets `engine-strict=true`, so `npm install` fails fast on an unsupported Node.
+- **Node ≥ 20.19 is required** (developed on Node 26, pinned in `.node-version`). If you see `SyntaxError: Unexpected string` or npm 6-style `npm ERR! code ELIFECYCLE`, the wrong Node is active. `.npmrc` sets `engine-strict=true`, so `npm install` fails fast on an unsupported Node.
 - **TypeScript is pinned to `~6.0` on purpose.** Do not upgrade to TypeScript 7: typescript-eslint (`<6.1`) and ts-jest (`<7`) don't support it yet. TS 6 requires an explicit `rootDir` when `outDir` is set, and deprecates `baseUrl`.
 - **NestJS 12 packages are ESM-only, while the backend compiles to CommonJS** (`module: nodenext`, no `"type": "module"`). As a result:
   - Jest must run under `node --experimental-vm-modules` through `backend/scripts/jest.mjs`. Always use the npm scripts. Bare `jest` / `npx jest` fails with "Must use import to load ES Module". The launcher resolves `jest` by module name because workspaces hoist it to the root `node_modules`.
