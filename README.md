@@ -54,8 +54,10 @@ Out of the box it ships one real endpoint (`GET /health`) plus the tooling aroun
 │   ├── agents/
 │   │   ├── reviewer.md           Read-only code reviewer
 │   │   └── migration-guard.md    Read-only entity/migration checker
-│   └── hooks/
-│       └── readonly-bash.mjs     Allowlist hook that keeps the agents read-only
+│   ├── hooks/
+│   │   └── readonly-bash.mjs     Allowlist hook that keeps the agents read-only
+│   └── skills/
+│       └── landing-search-page/  Skill: hero + search bar + result card frontend
 ├── .env.example                  One shared .env for compose, backend and Vite
 ├── docker-compose.yml            Postgres 17 + Redis 8
 ├── eslint.config.mjs             Single flat ESLint config for both packages
